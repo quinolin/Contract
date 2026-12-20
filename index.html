@@ -12,11 +12,11 @@
 <style>
 :root{
   --bg:#f4f1ea; --card:#ffffff; --ink:#1f2a24; --muted:#6b756f; --line:#dcd6c8;
-  --accent:#1f6b4a; --accent-ink:#ffffff; --lead:#e6f3ec; --warn:#a33a2c;
+  --tot:#1f2a24; --accent:#1f6b4a; --accent-ink:#ffffff; --lead:#e6f3ec; --warn:#a33a2c;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#141a17; --card:#1e2622; --ink:#e9efe9; --muted:#97a39b; --line:#33403a;
-         --accent:#4fb283; --accent-ink:#0d1712; --lead:#23382d; --warn:#e5806f; }
+         --tot:#ffffff; --accent:#4fb283; --accent-ink:#0d1712; --lead:#23382d; --warn:#e5806f; }
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -111,7 +111,7 @@ body.land .tabs button{padding:10px 0}
 .cv .plist{flex:1;display:flex;flex-direction:column;min-height:0}
 .cv .prow{flex:none;height:var(--rh,56px);padding:0 4px}
 .cv .prow .nm{font-size:var(--nf,20px)}
-.cv .prow .tt{width:auto;font-size:var(--tf,16px);white-space:nowrap}
+.cv .prow .tt{width:auto;font-size:var(--tf,16px);white-space:nowrap;color:var(--tot)}
 .cv input.sc{width:34%;max-width:none;height:var(--ih,44px);font-size:var(--sf,26px);padding:0}
 
 .cv .head{flex:none;border:2px solid var(--line);border-radius:14px;padding:8px 8px 6px;margin-bottom:10px;background:var(--card)}
@@ -480,7 +480,7 @@ function renderGame(){
     if (typeof g.dealer === 'number') h += '<div class="dealerline">Dealer: <b>'+esc(g.players[(g.dealer + ri) % np])+'</b></div>';
     h += '</div><div class="plist">';
     for (var p2=0;p2<np;p2++){
-      h += '<div class="prow"><div class="nm">'+esc(g.players[p2])+'</div><div class="tt">Total <b data-total="'+p2+'">0</b></div>'+scoreBox(ri,p2,g.scores[ri][p2])+'</div>';
+      h += '<div class="prow"><div class="nm">'+esc(g.players[p2])+'</div><div class="tt"><b data-total="'+p2+'">0</b></div>'+scoreBox(ri,p2,g.scores[ri][p2])+'</div>';
     }
     h += '</div></div>';
   }
@@ -604,7 +604,7 @@ function fit(){
     cv.style.setProperty('--ih', clamp(rh*0.82, 20, 56)+'px');
     cv.style.setProperty('--sf', clamp(rh*0.46, 13, 30)+'px');
     cv.style.setProperty('--nf', clamp(Math.min(rh*0.34, (w*0.42)/(maxLen*0.58), 26), 11, 26)+'px');
-    cv.style.setProperty('--tf', clamp(rh*0.24, 11, 17)+'px');
+    cv.style.setProperty('--tf', clamp(rh*0.34, 14, 24)+'px');
   }
 }
 var lastW = window.innerWidth;
